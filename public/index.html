@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>칸 따기</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="masthead">
+      <div>
+        <h1>칸 따기</h1>
+        <p>팀을 고르고 빈 칸을 차지하세요. 판이 다 차면 칸을 더 많이 차지한 팀이 이깁니다.</p>
+      </div>
+      <p id="connection" class="connection" role="status">연결 중</p>
+    </header>
+
+    <div class="game">
+      <aside class="scoreboard" aria-labelledby="teams">
+        <h2 id="teams">참가할 팀</h2>
+        <div class="team-buttons">
+          <button class="team" type="button" data-team="blue" aria-pressed="false" aria-label="파랑 팀 선택">
+            <span class="team-mark" aria-hidden="true"></span>
+            <span>파랑 팀</span>
+            <strong id="blue-score">0</strong>
+          </button>
+          <button class="team" type="button" data-team="coral" aria-pressed="false" aria-label="산호 팀 선택">
+            <span class="team-mark" aria-hidden="true"></span>
+            <span>산호 팀</span>
+            <strong id="coral-score">0</strong>
+          </button>
+        </div>
+        <div class="score-track" aria-hidden="true">
+          <div id="blue-share"></div>
+          <div id="coral-share"></div>
+        </div>
+        <p id="round-status" class="round-status" role="status">게임판을 불러오는 중입니다.</p>
+        <button id="next-round" class="next-round" type="button" hidden>다음 라운드</button>
+      </aside>
+
+      <section class="stage" aria-labelledby="round-label">
+        <header class="stage-header">
+          <h2 id="round-label">게임판</h2>
+          <span id="occupied"></span>
+        </header>
+        <div id="board" class="board" role="group" aria-label="칸 따기 게임판"></div>
+        <noscript>게임에 참여하려면 JavaScript를 켜세요.</noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

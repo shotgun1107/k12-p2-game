@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "service_id": "p2-game",
+  "runtime": {
+    "profile": "node-22",
+    "command": ["node", "server.js"],
+    "port": 8080,
+    "memory_mib": 128,
+    "cpu": 1,
+    "pids": 32,
+    "websocket": true,
+    "max_body_kib": 16
+  },
+  "data": {"kind": "sqlite", "quota_mib": 64},
+  "health": {"path": "/healthz", "version_path": "/version"},
+  "restore_check": {
+    "max_age_hours": 24,
+    "tables": {"game_state": {"min_rows": 1}, "cells": {"min_rows": 0}}
+  },
+  "read": {
+    "logs": true,
+    "metrics": false,
+    "db": {"allow": {"game_state": ["id", "round"], "cells": ["position", "team"]}}
+  },
+  "domains": [{"kind": "sub", "name": "p2-game.kimimrom.com"}]
+}
