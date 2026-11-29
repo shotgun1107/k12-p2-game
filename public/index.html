@@ -12,7 +12,7 @@
     <header class="masthead">
       <div>
         <h1>칸 따기</h1>
-        <p>팀을 고르고 빈 칸을 차지하세요. 판이 다 차면 칸을 더 많이 차지한 팀이 이깁니다.</p>
+        <p>팀을 고르고 빈 칸을 눌러 1점을 얻으세요. 판이 다 차면 점수가 높은 팀이 이깁니다.</p>
       </div>
       <p id="connection" class="connection" role="status">연결 중</p>
     </header>
@@ -21,15 +21,15 @@
       <aside class="scoreboard" aria-labelledby="teams">
         <h2 id="teams">참가할 팀</h2>
         <div class="team-buttons">
-          <button class="team" type="button" data-team="blue" aria-pressed="false" aria-label="파랑 팀 선택">
+          <button class="team" type="button" data-team="blue" aria-pressed="false">
             <span class="team-mark" aria-hidden="true"></span>
             <span>파랑 팀</span>
-            <strong id="blue-score">0</strong>
+            <span class="team-points"><strong id="blue-score">0</strong><span>점</span></span>
           </button>
-          <button class="team" type="button" data-team="coral" aria-pressed="false" aria-label="산호 팀 선택">
+          <button class="team" type="button" data-team="coral" aria-pressed="false">
             <span class="team-mark" aria-hidden="true"></span>
             <span>산호 팀</span>
-            <strong id="coral-score">0</strong>
+            <span class="team-points"><strong id="coral-score">0</strong><span>점</span></span>
           </button>
         </div>
         <div class="score-track" aria-hidden="true">
@@ -43,7 +43,7 @@
       <section class="stage" aria-labelledby="round-label">
         <header class="stage-header">
           <h2 id="round-label">게임판</h2>
-          <span id="occupied"></span>
+          <span id="remaining"></span>
         </header>
         <div id="board" class="board" role="group" aria-label="칸 따기 게임판"></div>
         <noscript>게임에 참여하려면 JavaScript를 켜세요.</noscript>

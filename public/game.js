@@ -5,7 +5,7 @@ const teams = [...document.querySelectorAll(".team")];
 const board = document.getElementById("board");
 const connection = document.getElementById("connection");
 const roundLabel = document.getElementById("round-label");
-const occupied = document.getElementById("occupied");
+const remainingLabel = document.getElementById("remaining");
 const roundStatus = document.getElementById("round-status");
 const nextRound = document.getElementById("next-round");
 const scores = {
@@ -75,7 +75,8 @@ function render() {
 
   const total = state.cells.length;
   roundLabel.textContent = `${state.round}라운드`;
-  occupied.textContent = `${state.scores.blue + state.scores.coral} / ${total}칸`;
+  const remainingCells = total - state.scores.blue - state.scores.coral;
+  remainingLabel.textContent = remainingCells > 0 ? `남은 칸 ${remainingCells}개` : "판 가득 참";
   for (const name of Object.keys(teamNames)) {
     scores[name].textContent = state.scores[name];
     shares[name].style.width = `${100 * state.scores[name] / total}%`;
