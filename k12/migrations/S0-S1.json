@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "from": "S0",
+  "to": "S1",
+  "sql": "ALTER TABLE game_state ADD COLUMN title TEXT NOT NULL DEFAULT '칸 따기';",
+  "checks": [
+    "SELECT count(id) = 1 FROM game_state WHERE id = 1 AND round >= 1",
+    "SELECT count(position) <= 81 FROM cells"
+  ],
+  "accepts": ["S0", "S1"]
+}

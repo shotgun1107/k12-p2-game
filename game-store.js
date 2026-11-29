@@ -24,8 +24,11 @@ function openGame(filename) {
       COMMIT;
     `);
 
+    const hasTitleColumn = db.prepare("PRAGMA table_info(game_state)").all()
+      .some(({ name }) => name === "title");
+    const titleExpression = hasTitleColumn ? "game_state.title" : "'칸 따기'";
     const read = db.prepare(`
-      SELECT game_state.round, cells.position, cells.team
+      SELECT game_state.round, ${titleExpression} AS title, cells.position, cells.team
       FROM game_state LEFT JOIN cells ON TRUE
       WHERE game_state.id = 1
       ORDER BY cells.position
@@ -54,7 +57,8 @@ function openGame(filename) {
 
         const finished = scores.blue + scores.coral === CELL_COUNT;
         const winner = finished ? (scores.blue > scores.coral ? "blue" : "coral") : null;
-        return { type: "state", round: records[0].round, size: BOARD_SIZE, cells, scores, winner };
+        const { round, title } = records[0];
+        return { type: "state", round, title, size: BOARD_SIZE, cells, scores, winner };
       },
 
       place(round, position, team) {

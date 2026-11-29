@@ -3,6 +3,8 @@
 const teamNames = { blue: "파랑 팀", coral: "산호 팀" };
 const teams = [...document.querySelectorAll(".team")];
 const board = document.getElementById("board");
+const gameTitle = document.getElementById("game-title");
+const defaultTitle = gameTitle.textContent;
 const connection = document.getElementById("connection");
 const roundLabel = document.getElementById("round-label");
 const remainingLabel = document.getElementById("remaining");
@@ -72,6 +74,12 @@ function updateBoard() {
 function render() {
   updateBoard();
   if (!state) return;
+
+  const title = state.title ?? defaultTitle;
+  if (gameTitle.textContent !== title) {
+    gameTitle.textContent = title;
+    document.title = title;
+  }
 
   const total = state.cells.length;
   roundLabel.textContent = `${state.round}라운드`;
