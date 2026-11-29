@@ -162,6 +162,13 @@ h2 {
   border-color: var(--team-color);
 }
 
+.team-points {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+
 .team strong {
   font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
@@ -234,7 +241,7 @@ h2 {
   margin-bottom: 14px;
 }
 
-#occupied {
+#remaining {
   color: var(--muted);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
@@ -314,6 +321,9 @@ h2 {
   }
 
   .team {
+    grid-template-columns: 14px minmax(0, 1fr) auto;
     gap: 4px;
+    padding-inline: 6px;
+    font-size: 0.875rem;
   }
 }
